@@ -126,7 +126,7 @@ export default function ModsTable({ mods, sort, dir, onSort }: Props) {
                   <DownloadsCell mod={m} />
                 </Td>
                 <Td align="right">
-                  <DeltaText value={m.downloads.delta7d} />
+                  <DeltaText value={m.downloads.delta7d} period={t('cell.sevenDays')} />
                 </Td>
                 <Td show="hidden xl:table-cell">
                   <ReleaseCell mod={m} />

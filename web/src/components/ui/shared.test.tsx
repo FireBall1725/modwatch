@@ -10,6 +10,7 @@ import NewTabCue from './NewTabCue'
 import PartialCountsNote from './PartialCountsNote'
 import PlatformAbsent from './PlatformAbsent'
 import PlatformBadge from './PlatformBadge'
+import ProgressBar from './ProgressBar'
 import Tooltip from './Tooltip'
 import TimeSeriesChart from '../charts/TimeSeriesChart'
 
@@ -118,5 +119,26 @@ describe('TimeSeriesChart', () => {
     const table = container.querySelector('table') as HTMLElement
     expect(table.parentElement).toHaveClass('sr-only')
     expect(container.querySelector('figure')).toHaveClass('relative')
+  })
+})
+
+describe('hover values', () => {
+  it('DeltaText says the exact movement and its period on hover', () => {
+    const { container } = render(<DeltaText value={1234} period="7 days" />)
+    expect((container.firstChild as HTMLElement).getAttribute('title')).toBe('+1,234 7 days')
+  })
+
+  it('ProgressBar gives every segment its exact value and share on hover', () => {
+    const { container } = render(
+      <ProgressBar
+        segments={[
+          { key: 'cf', label: 'CurseForge', value: 15900, color: 'red' },
+          { key: 'mr', label: 'Modrinth', value: 100, color: 'green' },
+        ]}
+      />,
+    )
+    const titles = [...container.querySelectorAll('[title]')].map((e) => e.getAttribute('title'))
+    expect(titles).toContain('CurseForge 15,900 (99%)')
+    expect(titles).toContain('Modrinth 100 (1%)')
   })
 })

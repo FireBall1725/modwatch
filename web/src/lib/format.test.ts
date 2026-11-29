@@ -4,11 +4,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   daysBetween,
+  NO_VALUE,
   formatCompact,
   formatCount,
   formatDelta,
   formatDuration,
   formatPercent,
+  formatPoints,
   formatTime,
   plural,
   ratio,
@@ -132,5 +134,16 @@ describe('sparklinePoints', () => {
   })
   it('puts a flat line in the middle', () => {
     expect(sparklinePoints([7, 7, 7], 100, 20, 0)).toBe('0.0,10.0 50.0,10.0 100.0,10.0')
+  })
+})
+
+describe('formatPoints', () => {
+  it('groups digits and keeps up to two decimals', () => {
+    expect(formatPoints(17791.8194)).toBe('17,791.82')
+    expect(formatPoints(1908)).toBe('1,908')
+    expect(formatPoints(0.0094)).toBe('0.01')
+  })
+  it('has no value for null', () => {
+    expect(formatPoints(null)).toBe(NO_VALUE)
   })
 })

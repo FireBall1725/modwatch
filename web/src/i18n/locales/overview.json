@@ -125,16 +125,24 @@
     "row": "{{name}}, {{downloads}} downloads"
   },
   "revenue": {
-    "title": "Modrinth revenue",
-    "description": "What Modrinth owes you, in US dollars.",
+    "title": "Revenue",
+    "description": "What CurseForge and Modrinth pay you.",
+    "curseforge": "CurseForge",
+    "modrinth": "Modrinth",
+    "pointsLeft": "{{points}} points",
+    "cfMatches": "Matches the balance CurseForge reports.",
+    "cfDiffers": "Doesn't match the balance CurseForge reports. Export and import again.",
     "available": "Available",
     "pending": "Pending",
     "withdrawnYtd": "Withdrawn this year",
     "withdrawnLifetime": "Withdrawn in total",
     "months_one": "Earned in the last month",
     "months_other": "Earned in the last {{count}} months",
-    "chart": "Earnings by month",
     "updated": "Read",
-    "curseforge": "CurseForge doesn't share its balance through its API."
+    "combined": "Earnings by month, both platforms, in US dollars",
+    "combinedTotal_one": "Earned in the last month",
+    "combinedTotal_other": "Earned in the last {{count}} months",
+    "rate": "CurseForge points counted at ${{rate}} each.",
+    "cfExpired": "{{points}} points expired."
   }
 }

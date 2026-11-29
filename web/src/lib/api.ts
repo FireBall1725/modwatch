@@ -16,6 +16,8 @@ import type {
   Settings,
   CurseForgeAuthor,
   Revenue,
+  Rewards,
+  RewardsImportResult,
   SettingsUpdate,
   Versions,
 } from './types'
@@ -117,6 +119,15 @@ export const api = {
 
   /** Only the keys sent change; null or "" clears the value set here. Resolves to the settings as they are now. */
   revenue: (): Promise<Revenue> => (MOCK ? mock().then((m) => m.revenue()) : request('/api/v1/revenue')),
+
+  /** The imported CurseForge rewards ledger, boiled down. */
+  rewards: (): Promise<Rewards> => (MOCK ? mock().then((m) => m.rewards()) : request('/api/v1/revenue/curseforge')),
+
+  /** Sends the file the browser extension exported. Safe to repeat: stored transactions that match are left alone. */
+  rewardsImport: (file: File): Promise<RewardsImportResult> =>
+    MOCK
+      ? mock().then((m) => m.rewardsImport(file))
+      : request('/api/v1/revenue/curseforge/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: file }),
 
   /** Looks an author up from a profile link. Saves nothing; the caller saves the id it chose. */
   curseforgeAuthor: (link: string): Promise<CurseForgeAuthor> =>

@@ -12,7 +12,7 @@
     "setupProblems_one": "{{count}} setup problem",
     "setupProblems_other": "{{count}} setup problems",
     "hideAmounts": "Hide amounts",
-    "hideAmountsHint": "Replaces money with dots and flattens the earnings bars, for sharing your screen. Kept in this browser."
+    "hideAmountsHint": "Replaces revenue amounts and points with stars and flattens the earnings bars, for sharing your screen. Kept in this browser."
   },
   "nav": {
     "label": "Main",

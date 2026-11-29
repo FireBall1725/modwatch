@@ -121,6 +121,15 @@ type modDetail struct {
 	GameVersions []versionTotal  `json:"gameVersions"`
 	Issues       []issueItem     `json:"issues"`
 	Links        modLinks        `json:"links"`
+	// Rewards is what CurseForge paid out for this mod, from the imported rewards ledger.
+	Rewards modRewards `json:"rewards"`
+}
+
+// modRewards is the points a mod earned. Imported is false until a rewards file has been imported, so the page can say so.
+type modRewards struct {
+	Imported   bool    `json:"imported"`
+	Points     float64 `json:"points"`
+	Last30Days float64 `json:"last30Days"`
 }
 
 type downloadPoint struct {

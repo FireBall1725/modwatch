@@ -17,6 +17,7 @@ A self-hosted dashboard for the mods an author publishes. One Go binary (stdlib 
 - `internal/db/` opens SQLite or Postgres from `DATABASE_URL` and runs the migrations in `internal/db/migrations/postgres` or `.../sqlite` (`internal/db/dbtest` gives a test its own database); `internal/repository/` holds all the SQL; `internal/models/` the shared types.
 - `internal/api/router.go` lists every route, one line each. `metrics.go` writes the Prometheus text format by hand.
 - `internal/ui/` embeds `dist/`. The `.gitkeep` there lets a Go-only build compile; the Vite config writes it back after every build.
+- `extension/` is a Chrome extension (Manifest V3, no build step) that exports the CurseForge author console's rewards ledger as JSON or CSV. CurseForge's API has no revenue, so `POST /api/v1/revenue/curseforge/import` reads that file into `reward_transactions`. `node --test extension/lib.test.js` runs its tests.
 - `web/` is the React 19, TypeScript, Vite and Tailwind v4 client. Its `go.mod` exists only to keep `go build ./...` out of `node_modules`.
 
 ## Rules

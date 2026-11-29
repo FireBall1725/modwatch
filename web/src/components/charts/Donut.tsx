@@ -60,7 +60,9 @@ export default function Donut({ segments, size = 160, center, format = formatCou
                   transform={`rotate(-90 ${size / 2} ${size / 2})`}
                   opacity={hot && hot !== s.key ? 0.45 : 1}
                   style={{ transition: 'stroke-width 150ms, opacity 150ms' }}
-                />
+                >
+                  <title>{`${s.label}: ${format(s.value)} (${formatPercent(s.value / total)})`}</title>
+                </circle>
               )
               offset += len
               return el

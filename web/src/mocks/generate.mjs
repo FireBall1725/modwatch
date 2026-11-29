@@ -635,6 +635,13 @@ const history = { days: DAYS, total: totalPoints, perMod }
 
 // ---- Detail ------------------------------------------------------------------------------------
 
+// Points each mod earned, matching the rewards fixture's projects.
+const modRewards = {
+  'ae2-traffic-monitor': { points: 420.5, last30Days: 118.2 },
+  'ae2-ee3-emc-add-on': { points: 2874.24, last30Days: 6.4 },
+  'graves': { points: 2578.84, last30Days: 6.3 },
+  'default-world-generator': { points: 9251, last30Days: 43.1 },
+}
 const modDetail = {}
 for (const b of built) {
   const s = b.summary
@@ -654,6 +661,7 @@ for (const b of built) {
     history: b.owned ? perMod[b.m.slug] : points(b.sCF, b.sMR).filter(() => false),
     gameVersions: [...mv.values()].sort((a, c) => cmpMc(c.name, a.name)),
     issues: mine,
+    rewards: { imported: true, ...(modRewards[b.m.slug] ?? { points: 0, last30Days: 0 }) },
     links: {
       curseforge: b.cf?.url ?? null, modrinth: b.mr?.url ?? null,
       github: b.m.repo ? `${REPO}/${b.m.repo}` : null,
@@ -713,6 +721,34 @@ const revenue = {
   ],
 }
 
+// ---- Rewards ----------------------------------------------------------------------------------
+
+const rewardsMonths = Array.from({ length: 12 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 10 - 11 + i, 1))
+  return { month: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`, points: [96.4, 101.2, 110.8, 118.5, 124.9, 131.7, 140.2, 152.6, 163.3, 171.9, 179.4, 185.3][i] }
+})
+const rewards = {
+  imported: true, transactions: 3871, firstAt: '2013-02-01T17:07:19Z', lastAt: '2026-11-21T06:16:23Z', changedAt: LAST_POLL,
+  earned: 17792.82, expired: 37.72, transferred: 1632, spent: 14214, redeemedValue: 710.7, balance: 1908.1,
+  reportedBalance: 1908, reportedAt: LAST_POLL,
+  months: rewardsMonths,
+  projects: [
+    { slug: 'default-world-generator', name: 'Default World Generator', points: 9251, last30Days: 43.1 },
+    { slug: 'ae2-ee3-emc-add-on', name: 'AE2 EE3 EMC Add-On', points: 2874.24, last30Days: 6.4 },
+    { slug: 'graves', name: 'Graves', points: 2578.84, last30Days: 6.3 },
+    { slug: 'ae2-traffic-monitor', name: 'AE2 Traffic Monitor', points: 420.5, last30Days: 118.2 },
+  ],
+  expiries: [
+    { at: '2016-03-31T00:00:00Z', points: 23.5141 },
+    { at: '2016-02-29T00:00:00Z', points: 14.2021 },
+  ],
+  orders: [
+    { id: 184582, item: '$50 Paypal Order', quantity: 4, points: 4000, value: 200, status: 'Fulfilled', placedAt: '2024-01-31T14:01:38Z' },
+    { id: 184583, item: '$5 Paypal Order', quantity: 7, points: 700, value: 35, status: 'Fulfilled', placedAt: '2024-01-31T14:01:38Z' },
+    { id: 34294, item: '$0.05 Employee Reimbursement', quantity: 3681, points: 3681, value: 184.05, status: 'Fulfilled', placedAt: '2017-05-17T00:00:00Z' },
+  ],
+}
+
 const catalog = {
   entries,
   unlinked: {
@@ -745,4 +781,5 @@ write('issues.json', issuesFx)
 write('catalog.json', catalog)
 write('summary.json', summaryFx)
 write('revenue.json', revenue)
+write('rewards.json', rewards)
 console.log('fixtures written; mods:', summaries.length, 'newest mc:', NEWEST_MC)

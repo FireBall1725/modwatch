@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Modwatch CurseForge export",
+  "version": "0.2.0",
+  "description": "Saves the transactions of the CurseForge author console as JSON or CSV.",
+  "content_scripts": [
+    {
+      "matches": ["https://authors.curseforge.com/*"],
+      "js": ["lib.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

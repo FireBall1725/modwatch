@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { cx } from "../../lib/cx";
 
-const TABS = ["connections", "registry", "versions", "appearance"] as const;
+const TABS = ["connections", "registry", "versions", "revenue", "appearance"] as const;
 
 /** The settings sub pages. Each is its own address, so a link can point at one. */
 export default function SettingsTabs() {

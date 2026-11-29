@@ -28,11 +28,14 @@ import type {
   Versions,
   CurseForgeAuthor,
   Revenue,
+  Rewards,
+  RewardsImportResult,
 } from '../lib/types'
 import catalogJson from './fixtures/catalog.json'
 import historyJson from './fixtures/downloads-history.json'
 import issuesJson from './fixtures/issues.json'
 import revenueJson from './fixtures/revenue.json'
+import rewardsJson from './fixtures/rewards.json'
 import modDetailJson from './fixtures/mod-detail.json'
 import modsJson from './fixtures/mods.json'
 import overviewJson from './fixtures/overview.json'
@@ -256,6 +259,15 @@ export const curseforgeAuthor = (link: string): Promise<CurseForgeAuthor> =>
   })
 
 export const revenue = (): Promise<Revenue> => later(() => structuredClone(revenueJson as Revenue))
+
+export const rewards = (): Promise<Rewards> => later(() => structuredClone(rewardsJson as Rewards))
+
+/** Counts the transactions in the file and reports them all as unchanged, since the fixture already holds a ledger. */
+export const rewardsImport = async (file: File): Promise<RewardsImportResult> => {
+  const body = JSON.parse(await file.text()) as { schema_version?: number; transactions?: unknown[] }
+  if (body.schema_version !== 2) throw new ApiError('this is not a rewards export with schema_version 2', 400)
+  return later(() => ({ added: 0, updated: 0, unchanged: body.transactions?.length ?? 0, balanceUpdated: false }))
+}
 
 export const catalogRelink = (): Promise<void> => later(() => undefined)
 

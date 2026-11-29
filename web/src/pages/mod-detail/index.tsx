@@ -23,6 +23,7 @@ import ProgressBar from '../../components/ui/ProgressBar'
 import RelativeTime from '../../components/ui/RelativeTime'
 import Skeleton from '../../components/ui/Skeleton'
 import DeltaText from '../../components/ui/DeltaText'
+import RewardsPanel from './RewardsPanel'
 import SeverityBadge from '../../components/ui/SeverityBadge'
 import { useApi } from '../../hooks/useApi'
 import { useDismissals } from '../../hooks/useDismissals'
@@ -298,7 +299,7 @@ function Detail({ mod, back, stale, onRetry, onChanged, range, view, filter, sho
         <KpiCard
           label={t('kpi.day')}
           icon="trend_up"
-          value={<DeltaText value={d.delta24h} plain />}
+          value={<DeltaText value={d.delta24h} plain period={t('kpi.day')} />}
           footer={
             <span>
               {t('kpi.week')} <DeltaText value={d.delta7d} />
@@ -349,6 +350,8 @@ function Detail({ mod, back, stale, onRetry, onChanged, range, view, filter, sho
         <PlatformPanel platform="curseforge" info={mod.curseforge} onEdit={() => setEditing(true)} />
         <PlatformPanel platform="modrinth" info={mod.modrinth} onEdit={() => setEditing(true)} />
       </div>
+
+      <RewardsPanel rewards={mod.rewards} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="min-w-0">

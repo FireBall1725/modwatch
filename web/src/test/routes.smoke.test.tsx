@@ -29,7 +29,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const ROUTES = ['/', '/mods', '/mods/create-turbolifts', '/downloads', '/versions', '/issues', '/releases', '/settings', '/settings/connections', '/settings/registry', '/settings/versions', '/settings/appearance']
+const ROUTES = ['/', '/mods', '/mods/create-turbolifts', '/downloads', '/versions', '/issues', '/releases', '/settings', '/settings/connections', '/settings/registry', '/settings/versions', '/settings/revenue', '/settings/appearance']
 
 describe('every route renders in mock mode', () => {
   it.each(ROUTES)('%s shows a main heading and logs no errors', async (path) => {
@@ -41,6 +41,15 @@ describe('every route renders in mock mode', () => {
     const heading = await screen.findByRole('heading', { level: 1 }, { timeout: 4000 })
     expect(heading.textContent?.trim()).not.toBe('')
     expect(errors).not.toHaveBeenCalled()
+  })
+
+  it('shows the imported rewards on the revenue tab', async () => {
+    await import('../i18n')
+    const { default: App } = await import('../App')
+    window.history.pushState({}, '', '/settings/revenue')
+    render(<App />)
+    await screen.findByText('Default World Generator', {}, { timeout: 4000 })
+    expect(screen.getByRole('button', { name: /import file/i })).toBeTruthy()
   })
 
   it('sends an old registry link to the registry tab', async () => {

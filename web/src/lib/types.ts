@@ -206,12 +206,21 @@ export interface FileItem {
   url: string | null
 }
 
+export interface ModRewards {
+  imported: boolean
+  /** All-time reward points. */
+  points: number
+  last30Days: number
+}
+
 export interface ModDetail extends ModSummary {
   /** Both platforms' files together, biggest first. */
   files: FileItem[]
   history: DownloadPoint[]
   gameVersions: VersionTotal[]
   issues: IssueItem[]
+  /** Points CurseForge paid out for this mod. imported is false until a rewards file has been imported. */
+  rewards: ModRewards
   links: {
     curseforge: string | null
     modrinth: string | null
@@ -441,6 +450,78 @@ export interface RevenueItem {
 export interface Revenue {
   enabled: boolean
   items: RevenueItem[]
+}
+
+// ---- GET /api/v1/revenue/curseforge, POST /api/v1/revenue/curseforge/import --------------------------------------
+// The CurseForge rewards ledger, imported from the file the browser extension in extension/ exports. CurseForge's
+// API has no revenue. Points are CurseForge reward points; redeemedValue is the face value, in USD, of the orders.
+
+export interface RewardsMonth {
+  /** 2026-11, UTC */
+  month: string
+  points: number
+}
+
+export interface RewardsProject {
+  slug: string
+  name: string
+  points: number
+  last30Days: number
+}
+
+export interface RewardsExpiry {
+  /** When the points ran out, RFC 3339 UTC. */
+  at: string
+  points: number
+}
+
+export interface RewardsOrder {
+  id: number
+  item: string
+  quantity: number
+  points: number
+  /** The price of the item times the quantity; null when the item name carries no price. */
+  value: number | null
+  /** How the order stands: Placed, Sent to accounting or Fulfilled. */
+  status: string
+  placedAt: string
+}
+
+export interface Rewards {
+  /** False until a file was imported; every figure is then zero and every list empty. */
+  imported: boolean
+  transactions: number
+  firstAt: string | null
+  lastAt: string | null
+  /** When an import last added or changed something. */
+  changedAt: string | null
+  earned: number
+  expired: number
+  transferred: number
+  spent: number
+  redeemedValue: number
+  /** What the ledger adds up to: earned minus expired, transferred and spent. */
+  balance: number
+  /** The balance CurseForge itself showed in the last file that carried one; null before that. Whole points. */
+  reportedBalance: number | null
+  reportedAt: string | null
+  /** Each expiry, newest first. */
+  expiries: RewardsExpiry[]
+  /** The last 24 months with earnings, oldest first. */
+  months: RewardsMonth[]
+  /** Biggest first. */
+  projects: RewardsProject[]
+  /** Newest first. */
+  orders: RewardsOrder[]
+}
+
+/** 200 {added, updated, unchanged}; 400 {error} for a file that is not an export. Repeating an import changes nothing. */
+export interface RewardsImportResult {
+  added: number
+  updated: number
+  unchanged: number
+  /** True when the file moved the balance CurseForge reported. */
+  balanceUpdated: boolean
 }
 
 /** POST /api/v1/curseforge/author {link} -> 200 {id, name, url}; 400 {error} for a link that isn't a profile or no key; 404 {error} when no mod lists the name. Saves nothing. */

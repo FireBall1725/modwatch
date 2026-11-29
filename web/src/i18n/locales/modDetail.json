@@ -145,5 +145,12 @@
   "legacy": {
     "chip": "Legacy",
     "note": "Legacy mod: it deliberately stays on older Minecraft versions, so it is left out of the newest-version checks."
+  },
+  "rewards": {
+    "title": "Revenue",
+    "description": "Points CurseForge paid out for this mod.",
+    "allTime": "All time",
+    "last30": "Last 30 days",
+    "none": "No points from this mod yet."
   }
 }

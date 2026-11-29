@@ -29,6 +29,7 @@ import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import EditDialog from "./EditDialog";
 import PollCard from "./PollCard";
+import RewardsCard from "./RewardsCard";
 import RegistryTable from "./RegistryTable";
 import SourcesCard from "./SourcesCard";
 import Strip from "./Strip";
@@ -379,6 +380,7 @@ export default function SettingsPage() {
           }
         />
         <Route path="versions" element={<VersionsCard />} />
+        <Route path="revenue" element={<RewardsCard />} />
         <Route path="appearance" element={<AppearanceCard />} />
         <Route path="*" element={<Navigate to="connections" replace />} />
       </Routes>

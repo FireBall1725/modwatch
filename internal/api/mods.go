@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/fireball1725/modwatch/internal/models"
 	"github.com/fireball1725/modwatch/internal/version"
@@ -171,6 +172,13 @@ func (h *handlers) getMod(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	d.History = points([]seriesSet{v.groupSeries(g, snaps)}, days)
+	rewards, err := h.repo.RewardSummary(r.Context(), time.Now())
+	if err != nil {
+		slog.Error("reading rewards", "error", err)
+		writeError(w, http.StatusInternalServerError, "couldn't read the rewards")
+		return
+	}
+	d.Rewards = modRewardsOf(rewards, g.slug)
 	writeJSON(w, http.StatusOK, d)
 }
 
@@ -333,4 +341,16 @@ func (h *handlers) listReleases(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, v.releases(n))
+}
+
+// modRewardsOf picks the mod's project out of the rewards ledger. The ledger names projects by CurseForge slug, which
+// is the slug Modwatch uses for a CurseForge mod.
+func modRewardsOf(s models.RewardSummary, slug string) modRewards {
+	out := modRewards{Imported: s.Transactions > 0}
+	for _, p := range s.Projects {
+		if p.Slug == slug {
+			out.Points, out.Last30Days = p.Points, p.Last30Days
+		}
+	}
+	return out
 }

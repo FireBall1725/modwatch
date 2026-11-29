@@ -6,12 +6,14 @@ All routes are under `/api/v1/` and return JSON. Types are in `web/src/lib/types
 |---|---|---|
 | `GET /overview` | `legacy` | `Overview` |
 | `GET /mods` | `legacy` | `ModSummary[]`, owned and member mods, biggest combined downloads first |
-| `GET /mods/{slug}` | | `ModDetail`, 404 for an unknown slug |
+| `GET /mods/{slug}` | | `ModDetail`, 404 for an unknown slug. `rewards` is the points CurseForge paid out for the mod (all time and last 30 days), from the imported rewards ledger; `imported` is false until a file is imported |
 | `GET /downloads/history` | `days` 1 to 3650, default 90; `legacy` | `DownloadsHistory` |
 | `GET /versions` | `legacy` | `Versions` |
 | `GET /releases` | `limit` 1 to 500, default 50; `legacy` | `ReleaseItem[]`, newest first |
 | `GET /issues` | `state` `open` (default), `closed` or `all` | `Issues` |
 | `GET /revenue` | | `Revenue`, the Modrinth balance; `enabled` is false and `items` empty when Revenue is off |
+| `GET /revenue/curseforge` | | `Rewards`, the imported CurseForge rewards ledger: points earned, expired, spent and left, by month and by project, and the orders. `imported` is false and every list empty until a file is imported. `expiries` lists each points expiry, newest first. `reportedBalance` and `reportedAt` are the points balance CurseForge itself showed in the newest file that carried one, null before that |
+| `POST /revenue/curseforge/import` | body: the JSON file the browser extension exports (`schema_version` 2), up to 32 MB | `{added, updated, unchanged, balanceUpdated}`. The file may carry `balance_points` and `balance_at`; an older `balance_at` never replaces a newer one. A transaction is matched by CurseForge's id: new ones are added, ones whose numbers differ are updated, identical ones are left alone, and nothing is deleted. 400 for a file that isn't an export; a bad transaction rejects the whole file |
 | `GET /catalog` | | `Catalog` |
 | `PUT /catalog/{slug}` | body `CatalogUpdate` | `Catalog` |
 | `POST /catalog/relink` | | `Catalog` |

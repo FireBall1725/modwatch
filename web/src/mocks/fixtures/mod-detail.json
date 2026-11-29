@@ -823,6 +823,11 @@
     "closedAt": "2026-08-16T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 9251,
+   "last30Days": 43.1
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/default-world-generator",
    "modrinth": "https://modrinth.com/mod/default-world-generator",
@@ -1699,6 +1704,11 @@
     "closedAt": "2026-09-30T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/automatic-gui-scale",
    "modrinth": "https://modrinth.com/mod/ags",
@@ -2345,6 +2355,11 @@
     "closedAt": "2026-02-14T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/twitch-notifier",
    "modrinth": null,
@@ -3052,6 +3067,11 @@
     "closedAt": null
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ae2-tech-addon",
    "modrinth": null,
@@ -3709,6 +3729,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ftb-pax-timer",
    "modrinth": "https://modrinth.com/mod/ftb-pax-timer",
@@ -4480,6 +4505,11 @@
     "closedAt": "2026-10-31T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/firecorelib",
    "modrinth": "https://modrinth.com/mod/firecoremod",
@@ -5143,6 +5173,11 @@
     "closedAt": "2026-10-22T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 420.5,
+   "last30Days": 118.2
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ae2-traffic-monitor",
    "modrinth": "https://modrinth.com/mod/ae2-traffic-monitor",
@@ -5843,6 +5878,11 @@
     "closedAt": "2026-10-19T11:05:00.000Z"
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/create-turbolifts",
    "modrinth": "https://modrinth.com/mod/create-turbolifts",
@@ -6213,6 +6253,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": null,
    "modrinth": "https://modrinth.com/mod/lost-crafters-server-switcher",
@@ -6585,6 +6630,11 @@
     "closedAt": null
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ae2-lights",
    "modrinth": "https://modrinth.com/mod/processing",
@@ -6901,6 +6951,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/qmk-extra-keybinds",
    "modrinth": "https://modrinth.com/mod/qmk-extra-keybinds",
@@ -7194,6 +7249,11 @@
     "closedAt": null
    }
   ],
+  "rewards": {
+   "imported": true,
+   "points": 2578.84,
+   "last30Days": 6.3
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/graves-fb",
    "modrinth": "https://modrinth.com/mod/graves-fb",
@@ -7343,6 +7403,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ae2-ee3-emc-addon",
    "modrinth": null,
@@ -7564,6 +7629,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/devworld",
    "modrinth": "https://modrinth.com/mod/devworld",
@@ -7662,6 +7732,11 @@
    }
   ],
   "issues": [],
+  "rewards": {
+   "imported": true,
+   "points": 0,
+   "last30Days": 0
+  },
   "links": {
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
    "modrinth": null,

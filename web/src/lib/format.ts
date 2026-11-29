@@ -144,13 +144,28 @@ export function sparklinePoints(values: number[], width: number, height: number,
     .join(' ')
 }
 
+const pointsFmt = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 })
+
+/** 17791.8194 -> "17,791.82"; reward points carry fractions. */
+export function formatPoints(n: number | null | undefined): string {
+  if (n === null || n === undefined || Number.isNaN(n)) return NO_VALUE
+  return pointsFmt.format(n)
+}
+
 /** An amount in the currency's own form. Balances are cents and fractions of a cent, so small ones keep more digits. */
 export function formatMoney(n: number, currency: string): string {
   const digits = n > 0 && n < 0.1 ? 3 : 2
   return new Intl.NumberFormat('en-CA', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: digits }).format(n)
 }
 
-/** An amount with every digit replaced by a dot, such as US$•.••. It keeps the currency symbol and the shape, so the page doesn't shift. */
+/** Hidden money: the currency sign and a fixed $***.** shape, so every amount looks the same. */
 export function maskMoney(currency: string): string {
-  return formatMoney(0, currency).replace(/\d/g, '•')
+  const sign = formatMoney(0, currency).split(/\d/)[0]
+  return `${sign}***.**`
 }
+
+/** What one CurseForge reward point is worth, in US dollars. Every order in the ledger prices points at this rate. */
+export const USD_PER_POINT = 0.05
+
+/** Hidden reward points: always three stars, whatever the amount. */
+export const MASK_POINTS = '***'

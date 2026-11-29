@@ -315,7 +315,7 @@ function Content({ data, mods, state, patch }: { data: Versions; mods: ModSummar
 
 function SplitFooter({ v, cf, mr }: { v: VersionTotal; cf: string; mr: string }) {
   return (
-    <span className="num text-xs text-muted">
+    <span className="num text-xs text-muted" title={`${cf} ${formatCount(v.curseforge)} · ${mr} ${formatCount(v.modrinth)}`}>
       {cf} {formatCompact(v.curseforge)} · {mr} {formatCompact(v.modrinth)}
     </span>
   )

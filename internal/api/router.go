@@ -34,6 +34,8 @@ func NewRouter(cfg *config.Config, repo *repository.Repo, polls *poll.Service) h
 	mux.HandleFunc("GET /api/v1/issues", h.listIssues)
 	mux.HandleFunc("POST /api/v1/poll", h.startPoll)
 	mux.HandleFunc("GET /api/v1/revenue", h.revenue)
+	mux.HandleFunc("GET /api/v1/revenue/curseforge", h.rewards)
+	mux.HandleFunc("POST /api/v1/revenue/curseforge/import", h.importRewards)
 	mux.HandleFunc("GET /api/v1/settings", h.getSettings)
 	mux.HandleFunc("PUT /api/v1/settings", h.putSettings)
 	mux.HandleFunc("POST /api/v1/attention/dismiss", h.dismissAttention)

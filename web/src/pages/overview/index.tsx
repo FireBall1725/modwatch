@@ -49,6 +49,7 @@ export default function OverviewPage() {
   const groups = useMemo(() => groupAttention(withoutLegacyNewest(data?.attention ?? [], data?.mods ?? [])), [data])
   const versions = useApi(() => api.versions(), [])
   const revenue = useApi(() => api.revenue(), [])
+  const rewards = useApi(() => api.rewards(), [])
 
   const header = (description?: string) => <PageHeader title={t('title')} description={description} />
 
@@ -109,7 +110,12 @@ export default function OverviewPage() {
             onDismiss={(item) => void onDismiss(item)}
           />
           <VersionsCard versions={versions.data} loading={versions.loading} />
-          {revenue.data?.enabled && revenue.data.items.map((r) => <RevenueCard key={r.platform} item={r} />)}
+          {(revenue.data?.enabled || rewards.data?.imported) && (
+            <RevenueCard
+              modrinth={revenue.data?.enabled ? (revenue.data.items.find((r) => r.platform === 'modrinth') ?? null) : null}
+              rewards={rewards.data?.imported ? rewards.data : null}
+            />
+          )}
           <div className="hidden xl:block">
             <RecentReleases releases={data.recentReleases} />
           </div>

@@ -93,7 +93,7 @@ export default function FilesCard({ files, filter, onFilter }: Props) {
         )
       },
     },
-    { key: 'week', header: t('files.week'), align: 'right', hideBelow: 'lg', sortValue: (r) => r.delta7d, cell: (r) => <DeltaText value={r.delta7d} /> },
+    { key: 'week', header: t('files.week'), align: 'right', hideBelow: 'lg', sortValue: (r) => r.delta7d, cell: (r) => <DeltaText value={r.delta7d} period={t('files.week')} /> },
     {
       key: 'downloads',
       header: t('files.downloads'),

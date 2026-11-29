@@ -8,7 +8,7 @@ import Icon from '../../components/ui/Icon'
 import PlatformBadge from '../../components/ui/PlatformBadge'
 import ProgressBar from '../../components/ui/ProgressBar'
 import Skeleton from '../../components/ui/Skeleton'
-import { formatCompact } from '../../lib/format'
+import { formatCompact, formatCount } from '../../lib/format'
 import type { Versions } from '../../lib/types'
 import { topVersions } from './logic'
 
@@ -41,7 +41,7 @@ export default function VersionsCard({ versions, loading }: { versions: Versions
             <li key={v.name}>
               <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
                 <span className="num font-medium text-ink">{v.name}</span>
-                <span className="num text-muted">{formatCompact(v.downloads)}</span>
+                <span className="num text-muted" title={formatCount(v.downloads)}>{formatCompact(v.downloads)}</span>
               </div>
               <div style={{ width: `${Math.max(4, (v.downloads / max) * 100)}%` }}>
                 <ProgressBar

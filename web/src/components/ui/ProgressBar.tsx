@@ -2,6 +2,7 @@
 // Copyright (C) 2026 FireBall1725
 
 import { cx } from '../../lib/cx'
+import { formatCount } from '../../lib/format'
 
 export interface BarSegment {
   key: string
@@ -35,6 +36,7 @@ export default function ProgressBar({ segments, height = 8, ariaLabel, format = 
       <div
         role="img"
         aria-label={label}
+        title={label}
         className="flex w-full gap-px overflow-hidden rounded-full bg-sunk"
         style={{ height }}
       >
@@ -44,6 +46,7 @@ export default function ProgressBar({ segments, height = 8, ariaLabel, format = 
             .map((s, i) => (
               <div
                 key={s.key}
+                title={`${s.label} ${formatCount(s.value)} (${Math.round((s.value / total) * 100)}%)`}
                 style={{
                   width: `${(s.value / total) * 100}%`,
                   background: s.color,

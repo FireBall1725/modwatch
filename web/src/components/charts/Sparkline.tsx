@@ -33,6 +33,7 @@ export default function Sparkline({ values, width = 96, height = 28, color = 'va
       aria-hidden={label ? undefined : true}
       className={className}
     >
+      {label && <title>{label}</title>}
       {!pts && <line x1="3" x2={width - 3} y1={height / 2} y2={height / 2} stroke="var(--color-line-strong)" strokeDasharray="2 3" />}
       {pts && area && (
         <>

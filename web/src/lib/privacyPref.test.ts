@@ -21,8 +21,7 @@ describe('hide amounts', () => {
 describe('maskMoney', () => {
   it('keeps the currency and the shape and drops every digit', () => {
     const masked = maskMoney('USD')
-    expect(masked).toMatch(/\$/)
-    expect(masked).toMatch(/•\.••/)
+    expect(masked).toBe('US$***.**')
     expect(masked).not.toMatch(/\d/)
   })
 })

@@ -325,7 +325,7 @@ function PlatformKey({ cf, mr }: { cf: string; mr: string }) {
   return (
     <p className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
       <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-cf" />{cf}</span>
-      <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-mr" style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 5px)' }} />{mr}</span>
+      <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-mr" />{mr}</span>
     </p>
   )
 }

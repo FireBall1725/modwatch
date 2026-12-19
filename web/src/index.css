@@ -10,7 +10,7 @@
  * and --color-line-strong, for control borders, clears 3:1 on surface.
  */
 @theme static {
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Surfaces, darkest to lightest. */
@@ -125,10 +125,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 500px at 85% -10%, var(--glow), transparent 60%),
-    var(--color-ground);
-  background-attachment: fixed;
+  background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -137,11 +134,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Numbers: mono face, tabular figures. */
+/* Numbers: the body face with tabular figures, so columns line up without a second voice. */
 .num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.005em;
 }
 
 /* One focus ring for everything keyboard-reachable. */

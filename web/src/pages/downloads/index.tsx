@@ -303,7 +303,7 @@ export default function DownloadsPage() {
               <DeltaText value={gain?.curseforge ?? null} suffix={rangeLabel} />
             </span>
           }
-          className="border-t-2 border-t-cf"
+          className="border-cf/40"
         />
         <KpiCard
           label={tc("platform.modrinth")}
@@ -316,7 +316,7 @@ export default function DownloadsPage() {
               <DeltaText value={gain?.modrinth ?? null} suffix={rangeLabel} />
             </span>
           }
-          className="border-t-2 border-t-mr"
+          className="border-mr/40"
         />
         <KpiCard
           label={t("kpi.average")}

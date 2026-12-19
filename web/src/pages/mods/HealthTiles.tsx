@@ -49,7 +49,7 @@ export default function HealthTiles({ counts, value, onChange }: Props) {
               on ? ACTIVE[k] : 'border-line bg-surface hover:border-line-strong hover:bg-raised',
             )}
           >
-            <span className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted uppercase">
+            <span className="flex items-center gap-2 text-[0.8125rem] font-medium text-muted">
               {k !== 'all' && <HealthDot health={k} />}
               {t(`health.${k}`)}
             </span>

@@ -10,28 +10,23 @@ export default function SetupBanner({ problems }: { problems: string[] }) {
   const { t } = useTranslation('overview')
   if (problems.length === 0) return null
   return (
-    <section aria-labelledby="overview-setup" role="alert" className="rounded-lg border-2 border-bad/60 bg-bad-soft/50 p-4 sm:p-5">
-      <div className="flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-bad-soft text-bad">
-          <Icon name="problem" size={20} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 id="overview-setup" className="text-base font-semibold text-ink">
+    <section aria-labelledby="overview-setup" role="alert" className="rounded-xl border border-line bg-surface px-4 py-3.5 sm:px-5">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Icon name="problem" size={18} className="shrink-0 text-bad" />
+        <div className="min-w-0 flex-1 basis-64">
+          <h2 id="overview-setup" className="text-sm font-semibold text-ink">
             {t('setup.title', { count: problems.length })}
           </h2>
-          <ul className="mt-1.5 space-y-1 text-sm text-ink">
+          <ul className="text-sm text-muted">
             {problems.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
-          <Link
-            to="/settings"
-            className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-bad/50 bg-surface px-3 text-sm font-medium text-ink hover:border-bad hover:bg-sunk"
-          >
-            {t('setup.open')}
-            <Icon name="arrow_right" size={14} />
-          </Link>
         </div>
+        <Link to="/settings" className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-line-strong px-3 text-sm font-medium text-ink hover:bg-sunk">
+          {t('setup.open')}
+          <Icon name="arrow_right" size={14} />
+        </Link>
       </div>
     </section>
   )

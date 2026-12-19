@@ -11,10 +11,10 @@ import HealthDot from '../../components/ui/HealthDot'
 import { failingSources, headlineParts, type AttentionGroups, type Verdict } from './logic'
 
 const LOOK: Record<Verdict, { icon: IconName; box: string; icon_: string }> = {
-  problem: { icon: 'problem', box: 'border-bad/40 bg-bad-soft/50', icon_: 'bg-bad-soft text-bad' },
-  warning: { icon: 'warning', box: 'border-review/40 bg-review-soft/40', icon_: 'bg-review-soft text-review' },
-  note: { icon: 'info', box: 'border-info/30 bg-info-soft/30', icon_: 'bg-info-soft text-info' },
-  clear: { icon: 'check', box: 'border-ok/35 bg-ok-soft/40', icon_: 'bg-ok-soft text-ok' },
+  problem: { icon: 'problem', box: 'border-bad/40 bg-bad-soft/50', icon_: 'text-bad' },
+  warning: { icon: 'warning', box: 'border-review/40 bg-review-soft/40', icon_: 'text-review' },
+  note: { icon: 'info', box: 'border-info/30 bg-info-soft/30', icon_: 'text-info' },
+  clear: { icon: 'check', box: 'border-ok/35 bg-ok-soft/40', icon_: 'text-ok' },
 }
 
 interface Props {
@@ -46,14 +46,12 @@ export default function StatusBanner({ verdict, groups, setupProblemCount, modCo
   }
 
   return (
-    <section aria-labelledby="overview-verdict" className={cx('rounded-lg border p-4 sm:p-5', look.box)}>
+    <section aria-labelledby="overview-verdict" className={cx('rounded-xl border px-4 py-3.5 sm:px-5', look.box)}>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <div className="flex min-w-0 flex-1 basis-72 items-center gap-4">
-          <span className={cx('flex size-12 shrink-0 items-center justify-center rounded-full', look.icon_)}>
-            <Icon name={look.icon} size={26} />
-          </span>
+        <div className="flex min-w-0 flex-1 basis-72 items-center gap-3">
+          <Icon name={look.icon} size={22} className={cx('shrink-0', look.icon_)} />
           <div className="min-w-0">
-            <h2 id="overview-verdict" className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            <h2 id="overview-verdict" className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
               {headline}
             </h2>
             <span className="sr-only" role="status" aria-live="polite">

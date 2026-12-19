@@ -93,7 +93,7 @@ export default function UnlinkedList({
         <section aria-labelledby="unlinked-projects">
           <h3
             id="unlinked-projects"
-            className="px-4 pt-4 pb-1 text-xs font-medium tracking-wide text-muted uppercase sm:px-5"
+            className="px-4 pt-4 pb-1 text-[0.8125rem] font-medium text-muted sm:px-5"
           >
             {t("unlinked.projects")}{" "}
             <span className="num text-faint">{projects.length}</span>
@@ -165,7 +165,7 @@ export default function UnlinkedList({
         <section aria-labelledby="unlinked-labels">
           <h3
             id="unlinked-labels"
-            className="px-4 pt-4 pb-1 text-xs font-medium tracking-wide text-muted uppercase sm:px-5"
+            className="px-4 pt-4 pb-1 text-[0.8125rem] font-medium text-muted sm:px-5"
           >
             {t("unlinked.labels")}{" "}
             <span className="num text-faint">{labels.length}</span>

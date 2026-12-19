@@ -14,7 +14,7 @@ interface Props {
   /** Small text after the value, such as "mods". */
   unit?: string
   icon?: IconName
-  /** Tints the icon and a left rule: ok, bad, review or accent. Default none. */
+  /** Tints the icon and the border: ok, bad, review or accent. Default none. */
   tone?: 'ok' | 'bad' | 'review' | 'accent'
   /** Line under the value: deltas, a split bar, a note. */
   footer?: ReactNode
@@ -25,10 +25,10 @@ interface Props {
 }
 
 const TONE = {
-  ok: 'text-ok before:bg-ok',
-  bad: 'text-bad before:bg-bad',
-  review: 'text-review before:bg-review',
-  accent: 'text-accent before:bg-accent',
+  ok: 'text-ok border-ok/45',
+  bad: 'text-bad border-bad/45',
+  review: 'text-review border-review/45',
+  accent: 'text-accent border-accent/45',
 }
 
 /** Headline figure with a label and an optional footer. With an href the card becomes a link. */
@@ -51,8 +51,8 @@ export default function KpiCard({ label, value, unit, icon, tone, footer, href, 
     </>
   )
   const classes = cx(
-    'relative block overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-e1',
-    tone && 'before:absolute before:inset-y-0 before:left-0 before:w-0.5 ' + TONE[tone].split(' ')[1],
+    'block rounded-lg border border-line bg-surface p-4 shadow-e1',
+    tone && TONE[tone].split(' ')[1],
     href && 'transition-colors hover:border-line-strong hover:bg-sunk',
     className,
   )

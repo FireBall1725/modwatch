@@ -36,8 +36,8 @@ export default function Toolbar({ query, minecraft, onChange, onClear }: Props) 
   }, [])
 
   return (
-    <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-      <div className="grid grid-cols-2 gap-2.5 xl:flex-1 lg:grid-cols-[minmax(14rem,1.6fr)_repeat(3,minmax(10rem,1fr))]">
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-[minmax(14rem,1.6fr)_repeat(3,minmax(10rem,1fr))]">
         <div ref={box} className="relative col-span-2 lg:col-span-1">
           <SearchInput value={query.q} onChange={(q) => onChange({ q })} placeholder={t('filters.search')} />
           {query.q === '' && (

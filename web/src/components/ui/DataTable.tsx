@@ -131,7 +131,7 @@ export default function DataTable<T>({
                   aria-sort={ariaSort}
                   style={c.width ? { width: c.width } : undefined}
                   className={cx(
-                    'border-b border-line text-xs font-medium tracking-wide text-muted uppercase whitespace-nowrap',
+                    'border-b border-line text-[0.8125rem] font-medium text-muted whitespace-nowrap',
                     dense ? 'px-3 py-2' : 'px-4 py-2.5',
                     ALIGN[c.align ?? 'left'],
                     c.hideBelow && HIDE[c.hideBelow],
@@ -142,7 +142,7 @@ export default function DataTable<T>({
                       type="button"
                       onClick={() => toggle(c.key)}
                       className={cx(
-                        'inline-flex cursor-pointer items-center gap-1 uppercase hover:text-ink',
+                        'inline-flex cursor-pointer items-center gap-1 hover:text-ink',
                         active && 'text-ink',
                       )}
                     >

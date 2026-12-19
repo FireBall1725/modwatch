@@ -16,7 +16,7 @@ import { formatCount } from '../../lib/format'
 import type { ModSummary, Platform, PlatformInfo } from '../../lib/types'
 import { seriesGrowth } from './logic'
 
-const RULE = { ok: 'before:bg-transparent', attention: 'before:bg-review', problem: 'before:bg-bad' }
+const RULE = { ok: 'border-line', attention: 'border-review/45', problem: 'border-bad/50' }
 
 /** One line per platform: the platform's name on the left, its review status or "Not on {platform}" on the right. */
 function PlatformRow({ platform, info }: { platform: Platform; info: PlatformInfo | null }) {
@@ -39,8 +39,7 @@ export default function ModCard({ mod, series }: { mod: ModSummary; series: numb
   return (
     <li
       className={cx(
-        'group relative flex flex-col gap-3 overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-e1 transition-colors duration-150 hover:border-line-strong hover:bg-sunk',
-        'before:absolute before:inset-y-0 before:left-0 before:w-0.5',
+        'group relative flex flex-col gap-3 overflow-hidden rounded-lg border bg-surface p-4 shadow-e1 transition-colors duration-150 hover:border-line-strong hover:bg-sunk',
         RULE[mod.health],
       )}
     >

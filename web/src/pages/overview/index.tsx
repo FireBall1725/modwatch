@@ -89,7 +89,6 @@ export default function OverviewPage() {
           {t('stale', { message: error.message })}
         </p>
       )}
-      <SetupBanner problems={setupProblems} />
       <StatusBanner
         verdict={verdict(groups, setupProblems.length)}
         groups={groups}
@@ -98,6 +97,7 @@ export default function OverviewPage() {
         modCount={data.totals.mods}
         sources={data.sources}
       />
+      <SetupBanner problems={setupProblems} />
       <KpiStrip data={data} />
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-4 xl:order-1">

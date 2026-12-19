@@ -138,7 +138,7 @@ export function ReleaseCell({ mod }: { mod: ModSummary }) {
           {releaseVersion(r.version)}
         </span>
         {r.releaseType !== 'release' && (
-          <Pill tone="neutral" size="sm">
+          <Pill tone="neutral" size="sm" quiet className="text-muted">
             {t(`common:releaseType.${r.releaseType}`)}
           </Pill>
         )}

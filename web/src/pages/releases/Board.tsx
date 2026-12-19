@@ -99,7 +99,7 @@ function Row({ row }: { row: BoardRow }) {
       )}
       {info.statusMessage && (
         <blockquote className="ml-0 rounded-md border border-line bg-sunk px-3 py-2 text-sm text-ink sm:ml-11">
-          <span className="mb-0.5 block text-xs font-medium text-muted">{t('board.message')}</span>
+          <span className="mb-0.5 block text-[0.8125rem] font-medium text-muted">{t('board.message')}</span>
           {info.statusMessage}
         </blockquote>
       )}
@@ -170,7 +170,7 @@ export default function Board({ rows, total, hiddenApproved, error, state, onCha
         ) : (
           sections.map((s) => (
             <section key={s.group} aria-labelledby={`g-${s.group}`}>
-              <h3 id={`g-${s.group}`} className="flex items-center gap-2 border-b border-line bg-sunk px-4 py-2 text-xs font-semibold tracking-wide text-muted uppercase sm:px-5">
+              <h3 id={`g-${s.group}`} className="flex items-center gap-2 border-b border-line bg-sunk px-4 py-2 text-xs font-semibold text-muted sm:px-5">
                 <span className={GROUP_TEXT[s.group]}>{t(`group.${s.group}`)}</span>
                 <span className="num rounded-full bg-raised px-1.5 py-0.5 text-2xs text-muted">{s.rows.length}</span>
               </h3>

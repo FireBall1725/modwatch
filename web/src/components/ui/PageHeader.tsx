@@ -24,7 +24,7 @@ export default function PageHeader({ title, description, eyebrow, actions, leadi
         {leading}
         <div className="min-w-0">
           {eyebrow && <div className="mb-1 text-xs font-medium tracking-wide text-faint">{eyebrow}</div>}
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">{title}</h1>
+          <h1 className="text-[1.75rem] font-bold tracking-[-0.025em] text-ink sm:text-[2.125rem] sm:leading-tight">{title}</h1>
           {description && <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p>}
         </div>
       </div>

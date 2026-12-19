@@ -25,13 +25,13 @@ interface Col {
 
 const COLS: Col[] = [
   { key: 'mod', sort: 'name' },
-  { key: 'curseforge', sort: 'curseforge', width: '11.5rem' },
-  { key: 'modrinth', sort: 'modrinth', width: '11.5rem' },
-  { key: 'issues', sort: 'issues', width: '8rem' },
-  { key: 'downloads', sort: 'downloads', align: 'right', width: '9rem', note: true },
-  { key: 'delta7d', sort: 'delta7d', align: 'right', width: '8rem', note: true },
-  { key: 'release', sort: 'release', show: 'hidden xl:table-cell', width: '10rem' },
-  { key: 'minecraft', sort: 'minecraft', show: 'hidden xl:table-cell', width: '9.5rem' },
+  { key: 'curseforge', sort: 'curseforge', width: '10.5rem' },
+  { key: 'modrinth', sort: 'modrinth', width: '10.5rem' },
+  { key: 'issues', sort: 'issues', width: '7rem' },
+  { key: 'downloads', sort: 'downloads', align: 'right', width: '8rem', note: true },
+  { key: 'delta7d', sort: 'delta7d', align: 'right', width: '7rem', note: true },
+  { key: 'release', sort: 'release', show: 'hidden 2xl:table-cell', width: '9rem' },
+  { key: 'minecraft', sort: 'minecraft', show: 'hidden 2xl:table-cell', width: '9rem' },
 ]
 
 interface Props {
@@ -61,7 +61,7 @@ export default function ModsTable({ mods, sort, dir, onSort }: Props) {
 
   return (
     <div ref={wrap} className="overflow-x-auto" tabIndex={scrolls ? 0 : undefined} role="region" aria-label={t('table.label')}>
-      <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
+      <table className="w-full min-w-[52rem] table-fixed border-separate border-spacing-0 text-sm">
         <caption className="sr-only">{t('title')}</caption>
         <thead>
           <tr>
@@ -74,7 +74,7 @@ export default function ModsTable({ mods, sort, dir, onSort }: Props) {
                   aria-sort={active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                   style={c.width ? { width: c.width } : undefined}
                   className={cx(
-                    'border-b border-line px-3 py-2.5 text-xs font-medium tracking-wide whitespace-nowrap text-muted uppercase',
+                    'border-b border-line px-3 py-2.5 text-xs font-medium whitespace-nowrap text-muted',
                     c.align === 'right' ? 'text-right' : 'text-left',
                     c.show,
                   )}
@@ -82,7 +82,7 @@ export default function ModsTable({ mods, sort, dir, onSort }: Props) {
                   <button
                     type="button"
                     onClick={() => c.sort && toggle(c.sort)}
-                    className={cx('inline-flex min-h-8 cursor-pointer items-center gap-1 py-1.5 uppercase hover:text-ink', active && 'text-ink')}
+                    className={cx('inline-flex min-h-8 cursor-pointer items-center gap-1 py-1.5 hover:text-ink', active && 'text-ink')}
                   >
                     <span className={cx('flex flex-col leading-tight', c.align === 'right' ? 'items-end' : 'items-start')}>
                       {t(`columns.${c.key}`)}
@@ -128,10 +128,10 @@ export default function ModsTable({ mods, sort, dir, onSort }: Props) {
                 <Td align="right">
                   <DeltaText value={m.downloads.delta7d} period={t('cell.sevenDays')} />
                 </Td>
-                <Td show="hidden xl:table-cell">
+                <Td show="hidden 2xl:table-cell">
                   <ReleaseCell mod={m} />
                 </Td>
-                <Td show="hidden xl:table-cell">
+                <Td show="hidden 2xl:table-cell">
                   <VersionChips versions={m.minecraftVersions} max={2} />
                 </Td>
               </tr>

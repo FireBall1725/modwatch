@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import DeltaText from '../../components/ui/DeltaText'
 import { cx } from '../../lib/cx'
-import { STRIPE } from './stripe'
+import { TINT } from './stripe'
 import { formatCount } from '../../lib/format'
 import type { ModSummary } from '../../lib/types'
 import { IssuesCell, ModCell, StatusCell, VersionChips } from './cells'
@@ -21,7 +21,7 @@ export default function ModCards({ mods }: { mods: ModSummary[] }) {
         <li key={m.slug}>
           <Link
             to={`/mods/${encodeURIComponent(m.slug)}`}
-            className={cx('block rounded-lg border border-l-[3px] border-line bg-surface p-3.5 text-inherit no-underline shadow-e1 active:bg-sunk', STRIPE[m.health])}
+            className={cx('block rounded-lg border bg-surface p-3.5 text-inherit no-underline shadow-e1 active:bg-sunk', TINT[m.health])}
           >
             <ModCell mod={m} />
             <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">

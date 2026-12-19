@@ -38,7 +38,6 @@ export function NavList({ showLabels = false, onNavigate }: { showLabels?: boole
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <span aria-hidden="true" className="absolute top-2 bottom-2 -left-0.5 w-1 rounded-full bg-accent" />}
                   <Icon name={r.icon} size={20} className={isActive ? 'text-accent' : undefined} />
                   <span className={showLabels ? '' : 'max-xl:sr-only'}>{t(`nav.${r.nav}`)}</span>
                   {count ? (

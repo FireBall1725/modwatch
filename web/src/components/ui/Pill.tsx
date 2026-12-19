@@ -25,18 +25,21 @@ interface Props {
   size?: 'sm' | 'md'
   className?: string
   title?: string
+  /** No fill or border: the colour and icon stay, for states that need no attention. */
+  quiet?: boolean
   children: ReactNode
 }
 
 /** Small rounded label with a tone, an optional icon and text. The base of StatusChip, SeverityBadge and the kind labels. */
-export default function Pill({ tone, icon, size = 'md', className, title, children }: Props) {
+export default function Pill({ tone, icon, size = 'md', className, title, quiet, children }: Props) {
   return (
     <span
       title={title}
       className={cx(
         'inline-flex max-w-full items-center gap-1 rounded-full border font-medium leading-none whitespace-nowrap',
         size === 'sm' ? 'px-1.5 py-1 text-2xs' : 'px-2 py-1 text-xs',
-        TONE[tone],
+        quiet ? 'border-transparent bg-transparent px-0' : TONE[tone],
+        quiet && tone !== 'neutral' && TONE[tone].split(' ')[1],
         className,
       )}
     >

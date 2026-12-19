@@ -16,10 +16,10 @@ import type { Platform, PlatformInfo } from '../../lib/types'
 import { panelTone, queueDays, type PanelTone } from './logic'
 
 const RULE: Record<PanelTone, string> = {
-  ok: 'border-t-ok',
-  review: 'border-t-review',
-  bad: 'border-t-bad',
-  neutral: 'border-t-neutral',
+  ok: 'border-ok/40',
+  review: 'border-review/40',
+  bad: 'border-bad/45',
+  neutral: 'border-line',
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -60,7 +60,7 @@ export default function PlatformPanel({ platform, info, onEdit }: { platform: Pl
     </ExternalLink>
   )
   return (
-    <Card className={cx('border-t-2', RULE[tone])} title={<PlatformBadge platform={platform} />} actions={<><StatusChip status={info.status} rawStatus={info.rawStatus} />{openLink}</>}>
+    <Card className={RULE[tone]} title={<PlatformBadge platform={platform} />} actions={<><StatusChip status={info.status} rawStatus={info.rawStatus} />{openLink}</>}>
       <dl className="divide-y divide-line">
         {full && info.rawStatus.toLowerCase() !== info.status.replace('_', ' ') && info.rawStatus.toLowerCase() !== info.status && (
           <Row label={t('status.raw')}>
@@ -96,8 +96,8 @@ export default function PlatformPanel({ platform, info, onEdit }: { platform: Pl
         </Row>
       </dl>
       {info.statusMessage && (
-        <blockquote className="mt-3 rounded-md border border-line border-l-2 border-l-review bg-sunk p-3 text-sm text-ink">
-          <p className="mb-1 text-xs font-medium tracking-wide text-muted uppercase">{t('status.message')}</p>
+        <blockquote className="mt-3 rounded-md border border-review/45 bg-sunk p-3 text-sm text-ink">
+          <p className="mb-1 text-[0.8125rem] font-medium text-muted">{t('status.message')}</p>
           {info.statusMessage}
         </blockquote>
       )}

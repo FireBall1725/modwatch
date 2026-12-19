@@ -43,8 +43,8 @@ export default function ModIcon({ src, name, size = 40, className }: Props) {
   return (
     <span
       aria-hidden="true"
-      style={{ ...box, background: `linear-gradient(135deg, hsl(${hue} 45% 34%), hsl(${hue} 40% 18%))`, fontSize: size * 0.38 }}
-      className={cx('inline-flex shrink-0 items-center justify-center rounded-md font-mono font-semibold text-ink/90', className)}
+      style={{ ...box, background: `hsl(${hue} 34% 27%)`, fontSize: size * 0.38 }}
+      className={cx('inline-flex shrink-0 items-center justify-center rounded-md font-semibold tracking-tight text-ink/90', className)}
     >
       {initials}
     </span>

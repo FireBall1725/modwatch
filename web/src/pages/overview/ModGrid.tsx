@@ -49,10 +49,10 @@ export default function ModGrid({ mods, history, view, onView, onPollNow, hasPol
       padded={false}
       className="min-w-0"
     >
-      <div className="flex flex-wrap items-end gap-3 px-4 pt-3 pb-4 sm:px-5">
-        <SearchInput className="w-full sm:w-64" value={view.q} onChange={(q) => onView({ q })} placeholder={t('mods.search')} />
+      <div className="flex flex-wrap items-end gap-2.5 px-4 pt-3 pb-4 sm:px-5">
+        <SearchInput className="w-full sm:w-52" value={view.q} onChange={(q) => onView({ q })} placeholder={t('mods.search')} />
         <SegmentedControl label={t('mods.show')} options={showOptions} value={view.show} onChange={(show) => onView({ show })} />
-        <Select className="w-full sm:ml-auto sm:w-48" label={t('mods.sort')} hideLabel value={view.sort} onChange={(v) => onView({ sort: v as SortKey })} options={sortOptions} />
+        <Select className="w-full sm:ml-auto sm:w-40" label={t('mods.sort')} hideLabel value={view.sort} onChange={(v) => onView({ sort: v as SortKey })} options={sortOptions} />
       </div>
       <div className="px-4 pb-4 sm:px-5 sm:pb-5">
         {mods.length === 0 ? (

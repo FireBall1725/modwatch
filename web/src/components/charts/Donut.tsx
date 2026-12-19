@@ -72,7 +72,7 @@ export default function Donut({ segments, size = 160, center, format = formatCou
       </div>
       {legend && (
         <ul className="min-w-0 space-y-1.5 text-sm">
-          {segments.map((s, i) => (
+          {segments.map((s) => (
             <li
               key={s.key}
               tabIndex={0}
@@ -82,7 +82,7 @@ export default function Donut({ segments, size = 160, center, format = formatCou
               onBlur={() => setHot(null)}
               className="flex items-center gap-2 rounded-sm"
             >
-              <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-[3px]" style={{ background: s.color, backgroundImage: i % 2 ? 'repeating-linear-gradient(135deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 5px)' : undefined }} />
+              <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-[3px]" style={{ background: s.color }} />
               <span className="text-muted">{s.label}</span>
               <span className="num text-ink">{format(s.value)}</span>
               <span className="num text-faint">{formatPercent(total ? s.value / total : 0)}</span>

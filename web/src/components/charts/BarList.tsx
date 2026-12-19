@@ -71,13 +71,12 @@ export default function BarList({ items, topN = 8, format = formatCount, tooltip
                   {it.parts ? (
                     it.parts
                       .filter((p) => p.value > 0)
-                      .map((p, i) => (
+                      .map((p) => (
                         <div
                           key={p.key}
                           style={{
                             width: `${(p.value / Math.max(1, it.value)) * 100}%`,
                             background: p.color,
-                            backgroundImage: i % 2 ? 'repeating-linear-gradient(135deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 5px)' : undefined,
                           }}
                         />
                       ))

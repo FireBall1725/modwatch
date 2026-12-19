@@ -28,7 +28,7 @@ interface Props {
 export default function StatusChip({ status, size = 'md', rawStatus }: Props) {
   const { t } = useTranslation('common')
   return (
-    <Pill tone={STATUS_TONE[status]} icon={status} size={size} title={rawStatus}>
+    <Pill tone={STATUS_TONE[status]} icon={status} size={size} title={rawStatus} quiet={status === 'approved'}>
       {t(`status.${status}`)}
     </Pill>
   )

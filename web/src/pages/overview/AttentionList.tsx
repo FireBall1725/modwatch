@@ -27,10 +27,10 @@ const KIND_ICON: Record<AttentionKind, IconName> = {
   unlinked: 'unlink',
 }
 
-const TONE: Record<Severity, { icon: string; rule: string; head: string }> = {
-  problem: { icon: 'text-bad', rule: 'before:bg-bad', head: 'text-bad' },
-  warning: { icon: 'text-review', rule: 'before:bg-review', head: 'text-review' },
-  info: { icon: 'text-info', rule: 'before:bg-info', head: 'text-info' },
+const TONE: Record<Severity, { icon: string; head: string }> = {
+  problem: { icon: 'text-bad', head: 'text-bad' },
+  warning: { icon: 'text-review', head: 'text-review' },
+  info: { icon: 'text-info', head: 'text-info' },
 }
 
 const GROUP_KEY: Record<Severity, string> = { problem: 'problems', warning: 'warnings', info: 'notes' }
@@ -54,7 +54,7 @@ function Row({ item, busy, onDismiss }: RowProps) {
   const { t: tc } = useTranslation('common')
   const tone = TONE[item.severity]
   return (
-    <li className={cx('relative flex items-start gap-3 py-3 pr-1 pl-4 before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full', tone.rule)}>
+    <li className={'flex items-start gap-3 py-3 pr-1'}>
       <Icon name={KIND_ICON[item.kind]} size={18} className={cx('mt-0.5 shrink-0', tone.icon)} />
       <div className="min-w-0 flex-1">
         <Link to={target(item)} className="block rounded-sm text-sm font-medium text-ink hover:underline hover:decoration-line-strong hover:underline-offset-2">
@@ -107,7 +107,7 @@ export default function AttentionList({ groups, notesOpen, onToggleNotes, dismis
   const section = (sev: Severity, items: AttentionItem[]) =>
     items.length === 0 ? null : (
       <div key={sev}>
-        <h3 className={cx('flex items-center gap-1.5 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase', TONE[sev].head)}>
+        <h3 className={cx('flex items-center gap-1.5 pt-3 pb-1 text-xs font-semibold', TONE[sev].head)}>
           <Icon name={SEVERITY_ICON[sev]} size={14} />
           {t(`verdict.${GROUP_KEY[sev]}`)}
           <span className="num font-medium text-faint">{items.length}</span>

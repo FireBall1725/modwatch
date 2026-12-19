@@ -17,8 +17,8 @@
     "themes": "node scripts/gen-themes.mjs"
   },
   "dependencies": {
+    "@fontsource/hanken-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fortawesome/free-brands-svg-icons": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "i18next": "^26.4.2",

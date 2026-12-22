@@ -28,6 +28,7 @@ import SegmentedControl from "../../components/ui/SegmentedControl";
 import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import EditDialog from "./EditDialog";
+import MergeDialog from "./MergeDialog";
 import PollCard from "./PollCard";
 import RewardsCard from "./RewardsCard";
 import RegistryTable from "./RegistryTable";
@@ -37,6 +38,8 @@ import UnlinkedList from "./UnlinkedList";
 import {
   counts,
   filterEntries,
+  mergePairs,
+  platformsOf,
   readParams,
   stillUnclaimedLabels,
   stillUnlinked,
@@ -76,6 +79,7 @@ export default function SettingsPage() {
   } | null>(null);
   const [busy, setBusy] = useState(false);
   const [unlink, setUnlink] = useState<Unlink | null>(null);
+  const [merging, setMerging] = useState<CatalogEntry | null>(null);
 
   const setParams = useCallback(
     (p: Partial<Params>, replace = true) =>
@@ -119,6 +123,7 @@ export default function SettingsPage() {
     [entries, params],
   );
   const tally = useMemo(() => counts(entries), [entries]);
+  const pairs = useMemo(() => mergePairs(entries).slice(0, 5), [entries]);
   const editing = params.edit
     ? (entries.find((e) => e.slug === params.edit) ?? null)
     : null;
@@ -133,6 +138,28 @@ export default function SettingsPage() {
       await api.catalogPut(entry.slug, update);
       await Promise.all([cat.reload(), overview.reload()]);
       setNotice({ tone: "ok", text: done });
+    } catch (e) {
+      setNotice({
+        tone: "bad",
+        text: t("registry.failed", {
+          message: e instanceof Error ? e.message : String(e),
+        }),
+      });
+      throw e;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const merge = async (into: CatalogEntry, from: CatalogEntry) => {
+    setBusy(true);
+    try {
+      await api.catalogMerge(into.slug, from.slug);
+      await Promise.all([cat.reload(), overview.reload()]);
+      setNotice({
+        tone: "ok",
+        text: t("merge.done", { from: from.name, into: into.name }),
+      });
     } catch (e) {
       setNotice({
         tone: "bad",
@@ -332,11 +359,47 @@ export default function SettingsPage() {
               <p className="num px-4 pb-2 text-xs text-faint sm:px-5">
                 {t("registry.count", { count: shown.length })}
               </p>
+              {pairs.length > 0 && (
+                <div className="mx-4 mb-3 rounded-md border border-review/30 bg-review-soft px-3 py-2 sm:mx-5">
+                  <p className="text-sm font-medium text-ink">
+                    {t("merge.suggestTitle")}
+                  </p>
+                  <ul className="mt-1 space-y-1">
+                    {pairs.map(({ into, from }) => (
+                      <li
+                        key={`${into.slug}:${from.slug}`}
+                        className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted"
+                      >
+                        <span className="min-w-0 break-words">
+                          {t("merge.suggestRow", {
+                            from: from.name,
+                            fromWhere: platformsOf(from),
+                            into: into.name,
+                            intoWhere: platformsOf(into),
+                          })}
+                        </span>
+                        <Button
+                          size="sm"
+                          disabled={busy}
+                          aria-label={t("merge.suggestLabel", {
+                            from: from.name,
+                            into: into.name,
+                          })}
+                          onClick={() => void merge(into, from).catch(() => undefined)}
+                        >
+                          {t("merge.suggestButton")}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <RegistryTable
                 entries={shown}
                 icons={icons}
                 narrow={narrow}
                 onEdit={(e) => setParams({ edit: e.slug }, false)}
+                onMerge={setMerging}
                 onToggleHidden={(e) =>
                   void put(
                     e,
@@ -385,6 +448,19 @@ export default function SettingsPage() {
         <Route path="*" element={<Navigate to="connections" replace />} />
       </Routes>
 
+      {merging && (
+        <MergeDialog
+          key={merging.slug}
+          entry={merging}
+          entries={entries}
+          busy={busy}
+          onClose={() => setMerging(null)}
+          onMerge={async (into) => {
+            await merge(into, merging);
+            setMerging(null);
+          }}
+        />
+      )}
       {editing && (
         <EditDialog
           key={editing.slug}

@@ -269,6 +269,22 @@ export const rewardsImport = async (file: File): Promise<RewardsImportResult> =>
   return later(() => ({ added: 0, updated: 0, unchanged: body.transactions?.length ?? 0, balanceUpdated: false }))
 }
 
+export const catalogMerge = (into: string, from: string): Promise<void> =>
+  later(() => {
+    const dst = catalogState.entries.find((e) => e.slug === into)
+    const src = catalogState.entries.find((e) => e.slug === from)
+    if (!dst || !src || dst === src) throw new ApiError('no such entry', 404)
+    if (dst.curseforgeId !== null && src.curseforgeId !== null) throw new ApiError('both have a CurseForge project; unlink one first', 400)
+    if (dst.modrinthId !== null && src.modrinthId !== null) throw new ApiError('both have a Modrinth project; unlink one first', 400)
+    dst.curseforgeId ??= src.curseforgeId
+    dst.modrinthId ??= src.modrinthId
+    dst.githubLabel ??= src.githubLabel
+    dst.githubRepo ??= src.githubRepo
+    dst.versionRegex ??= src.versionRegex
+    dst.auto = false
+    catalogState.entries = catalogState.entries.filter((e) => e !== src)
+  })
+
 export const catalogRelink = (): Promise<void> => later(() => undefined)
 
 export const poll = (): Promise<void> =>

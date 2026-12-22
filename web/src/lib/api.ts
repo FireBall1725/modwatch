@@ -109,6 +109,12 @@ export const api = {
     await request<unknown>('/api/v1/catalog/relink', { method: 'POST' })
   },
 
+  /** Folds one entry into another and deletes it. Rejects with 400 when both hold a project on the same platform. */
+  catalogMerge: async (into: string, from: string): Promise<void> => {
+    if (MOCK) return mock().then((m) => m.catalogMerge(into, from))
+    await request<unknown>('/api/v1/catalog/merge', json('POST', { into, from }))
+  },
+
   /** Starts a poll. Rejects with ApiError status 409 when one is already running. */
   poll: async (): Promise<void> => {
     if (MOCK) return mock().then((m) => m.poll())

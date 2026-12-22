@@ -366,3 +366,54 @@ func TestLegacyFlagSavesAndLeavesTheEntryAutomatic(t *testing.T) {
 		t.Error("a rename should make the entry hand-made")
 	}
 }
+
+func TestMergeCombinesTwoSinglePlatformEntries(t *testing.T) {
+	r := newRepo(t)
+	ctx := context.Background()
+	savePoll(t, r, time.Now(),
+		proj("curseforge", "10", "firecorelib", "FireCore Lib", true),
+		proj("modrinth", "m1", "firecoremod", "FireCore", true))
+	if _, err := r.UpdateCatalogEntry(ctx, "firecoremod", models.CatalogUpdate{Name: new("FireCore")}); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.MergeCatalogEntries(ctx, "firecoremod", "firecorelib"); err != nil {
+		t.Fatal(err)
+	}
+	list, _ := r.ListCatalog(ctx)
+	if len(list) != 1 {
+		t.Fatalf("entries = %+v", list)
+	}
+	e := list[0]
+	if e.Slug != "firecoremod" || e.Name != "FireCore" || e.Auto ||
+		e.CurseForgeID == nil || *e.CurseForgeID != 10 || e.ModrinthID == nil || *e.ModrinthID != "m1" {
+		t.Errorf("merged = %+v", e)
+	}
+	// A later relink must not split it again.
+	if err := r.AutoLink(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if list, _ = r.ListCatalog(ctx); len(list) != 1 {
+		t.Errorf("after relink: %+v", list)
+	}
+}
+
+func TestMergeRejectsSamePlatformAndUnknownSlugs(t *testing.T) {
+	r := newRepo(t)
+	ctx := context.Background()
+	savePoll(t, r, time.Now(),
+		proj("curseforge", "10", "a", "A", true),
+		proj("curseforge", "11", "b", "B", true))
+	var bad *InvalidError
+	if err := r.MergeCatalogEntries(ctx, "a", "b"); !errors.As(err, &bad) {
+		t.Errorf("same platform: %v", err)
+	}
+	if err := r.MergeCatalogEntries(ctx, "a", "a"); !errors.As(err, &bad) {
+		t.Errorf("itself: %v", err)
+	}
+	if err := r.MergeCatalogEntries(ctx, "a", "nope"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("unknown: %v", err)
+	}
+	if list, _ := r.ListCatalog(ctx); len(list) != 2 {
+		t.Errorf("a rejected merge changed the catalog: %+v", list)
+	}
+}

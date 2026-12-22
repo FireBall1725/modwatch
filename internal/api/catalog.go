@@ -164,3 +164,29 @@ func (h *handlers) updateCatalogEntry(w http.ResponseWriter, r *http.Request) {
 		h.getCatalog(w, r)
 	}
 }
+
+// mergeCatalog folds one entry into another: {"into": "slug", "from": "slug"}. It answers with the whole catalog.
+func (h *handlers) mergeCatalog(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Into string `json:"into"`
+		From string `json:"from"`
+	}
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
+	if err := dec.Decode(&body); err != nil || body.Into == "" || body.From == "" {
+		writeError(w, http.StatusBadRequest, "send {\"into\": slug, \"from\": slug}")
+		return
+	}
+	err := h.repo.MergeCatalogEntries(r.Context(), body.Into, body.From)
+	var bad *repository.InvalidError
+	switch {
+	case errors.Is(err, repository.ErrNotFound):
+		writeError(w, http.StatusNotFound, "no such catalog entry")
+	case errors.As(err, &bad):
+		writeError(w, http.StatusBadRequest, bad.Msg)
+	case err != nil:
+		slog.Error("merging catalog entries", "into", body.Into, "from", body.From, "error", err)
+		writeError(w, http.StatusInternalServerError, "couldn't merge the entries")
+	default:
+		h.getCatalog(w, r)
+	}
+}

@@ -17,6 +17,7 @@ All routes are under `/api/v1/` and return JSON. Types are in `web/src/lib/types
 | `GET /catalog` | | `Catalog` |
 | `PUT /catalog/{slug}` | body `CatalogUpdate` | `Catalog` |
 | `POST /catalog/relink` | | `Catalog` |
+| `POST /catalog/merge` | `{into, from}` slugs | `Catalog` |
 | `GET /settings` | | `Settings`: each setting with where its value comes from, plus every Minecraft version a tracked file has |
 | `PUT /settings` | body `SettingsUpdate`: setting names to text values, or null to clear | `Settings` |
 | `POST /attention/dismiss` | body `{kind, modSlug}` | 204. The item stays dismissed until restored |

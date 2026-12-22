@@ -4,12 +4,14 @@
 import { describe, expect, it } from "vitest";
 import type { Catalog, CatalogEntry, SourceStatus } from "../../lib/types";
 import {
+  canMerge,
   counts,
   describeCron,
   diff,
   filterEntries,
   formFrom,
   holderOf,
+  mergePairs,
   nextRun,
   readParams,
   similarity,
@@ -278,5 +280,29 @@ describe("schedule", () => {
     expect(nextRun("*/30 * * * *", from)?.getHours()).toBe(14);
     expect(nextRun("0 4 * * *", from)?.getDate()).toBe(22);
     expect(nextRun("0 4 * * 1", from)).toBeNull();
+  });
+});
+
+describe("merging", () => {
+  const e = (slug: string, name: string, cf: number | null, mr: string | null, auto = true): CatalogEntry => ({
+    slug, name, curseforgeId: cf, modrinthId: mr, githubLabel: null, githubRepo: null,
+    versionRegex: null, hidden: false, legacy: false, auto,
+  });
+
+  it("pairs the two halves of one mod and keeps the hand-made one", () => {
+    const pairs = mergePairs([
+      e("stackable-stats", "Stackable Stats", null, "7hD3vXvF", false),
+      e("stackable-stats-curseforge", "Stackable Stats", 1885891, null),
+      e("other", "Other Mod", 5, null),
+    ]);
+    expect(pairs).toHaveLength(1);
+    expect(pairs[0].into.slug).toBe("stackable-stats");
+    expect(pairs[0].from.slug).toBe("stackable-stats-curseforge");
+  });
+
+  it("never offers entries that hold the same platform", () => {
+    expect(canMerge(e("a", "A", 1, null), e("b", "A", 2, null))).toBe(false);
+    expect(canMerge(e("a", "A", 1, null), e("a", "A", null, "x"))).toBe(false);
+    expect(mergePairs([e("a", "Same", 1, null), e("b", "Same", 2, null)])).toEqual([]);
   });
 });

@@ -17,6 +17,7 @@ interface Props {
   icons: Map<string, string>;
   narrow: boolean;
   onEdit: (e: CatalogEntry) => void;
+  onMerge: (e: CatalogEntry) => void;
   onToggleHidden: (e: CatalogEntry) => void;
   onUnlink: (e: CatalogEntry, p: Platform) => void;
   onToggleLegacy: (e: CatalogEntry, legacy: boolean) => void;
@@ -31,6 +32,7 @@ export default function RegistryTable({
   icons,
   narrow,
   onEdit,
+  onMerge,
   onToggleHidden,
   onUnlink,
   onToggleLegacy,
@@ -145,6 +147,14 @@ export default function RegistryTable({
       </Button>
       <Button
         size={narrow ? "md" : "sm"}
+        variant="secondary"
+        aria-label={t("merge.buttonLabel", { name: e.name })}
+        onClick={() => onMerge(e)}
+      >
+        {t("merge.button")}
+      </Button>
+      <Button
+        size={narrow ? "md" : "sm"}
         icon="edit"
         aria-label={t("registry.editLabel", { name: e.name })}
         onClick={() => onEdit(e)}
@@ -246,7 +256,7 @@ export default function RegistryTable({
       header: <span className="sr-only">{t("registry.edit")}</span>,
       cell: actions,
       align: "right",
-      width: "9.5rem",
+      width: "14rem",
     },
   ];
   return (

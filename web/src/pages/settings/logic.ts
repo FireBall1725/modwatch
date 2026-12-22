@@ -109,6 +109,59 @@ export function suggestEntries(
     );
 }
 
+/** "CurseForge + Modrinth", for the platforms an entry holds a project on. */
+export function platformsOf(e: CatalogEntry): string {
+  return [e.curseforgeId !== null && "CurseForge", e.modrinthId !== null && "Modrinth"]
+    .filter(Boolean)
+    .join(" + ");
+}
+
+/** Can two entries merge? They must not both hold a project on the same platform. */
+export function canMerge(a: CatalogEntry, b: CatalogEntry): boolean {
+  if (a.slug === b.slug) return false;
+  return !(
+    (a.curseforgeId !== null && b.curseforgeId !== null) ||
+    (a.modrinthId !== null && b.modrinthId !== null)
+  );
+}
+
+/** Entries that can take `entry`, the closest names first. */
+export function mergeTargets(
+  entry: CatalogEntry,
+  entries: CatalogEntry[],
+): CatalogEntry[] {
+  return entries
+    .filter((e) => canMerge(entry, e))
+    .map((e) => ({ e, score: similarity(entry, e) }))
+    .sort((a, b) => b.score - a.score || a.e.name.localeCompare(b.e.name))
+    .map((x) => x.e);
+}
+
+export interface MergePair {
+  /** The entry that stays. */
+  into: CatalogEntry;
+  from: CatalogEntry;
+}
+
+/** Pairs of entries that look like one mod split in two, best first. The one set by hand stays. */
+export function mergePairs(entries: CatalogEntry[]): MergePair[] {
+  const out: (MergePair & { score: number })[] = [];
+  for (let i = 0; i < entries.length; i++) {
+    for (let j = i + 1; j < entries.length; j++) {
+      const a = entries[i];
+      const b = entries[j];
+      if (!canMerge(a, b)) continue;
+      const score = similarity(a, b);
+      if (score < SUGGEST_THRESHOLD) continue;
+      const keepA = a.auto === b.auto ? a.slug.length <= b.slug.length : !a.auto;
+      out.push(keepA ? { into: a, from: b, score } : { into: b, from: a, score });
+    }
+  }
+  return out
+    .sort((x, y) => y.score - x.score || x.into.name.localeCompare(y.into.name))
+    .map(({ into, from }) => ({ into, from }));
+}
+
 /** The entry an unclaimed issue label most likely belongs to, among entries with no label of their own. */
 export function suggestForLabel(
   label: string,

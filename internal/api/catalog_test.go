@@ -254,3 +254,24 @@ func TestCatalogPutVersionRegex(t *testing.T) {
 		t.Errorf("clearing: %d %s", rec.Code, rec.Body)
 	}
 }
+
+func TestMergeCatalog(t *testing.T) {
+	h := catalogServer(t)
+	rec := send(h, "POST", "/api/v1/catalog/merge", `{"into":"firecoremod","from":"firecorelib"}`)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d %s", rec.Code, rec.Body)
+	}
+	var out catalogResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
+		t.Fatal(err)
+	}
+	if len(out.Entries) != 1 || out.Entries[0].CurseForgeID == nil || out.Entries[0].ModrinthID == nil {
+		t.Errorf("entries = %+v", out.Entries)
+	}
+	if rec := send(h, "POST", "/api/v1/catalog/merge", `{"into":"firecoremod","from":"gone"}`); rec.Code != http.StatusNotFound {
+		t.Errorf("unknown slug: %d", rec.Code)
+	}
+	if rec := send(h, "POST", "/api/v1/catalog/merge", `{"into":"firecoremod"}`); rec.Code != http.StatusBadRequest {
+		t.Errorf("missing from: %d", rec.Code)
+	}
+}

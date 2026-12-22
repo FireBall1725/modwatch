@@ -300,5 +300,21 @@
     "dark": "Dark",
     "light": "Light",
     "inUse": "In use"
+  },
+  "merge": {
+    "title": "Merge {{name}}",
+    "button": "Merge",
+    "buttonLabel": "Merge {{name}} into another mod",
+    "body": "{{name}} moves into the mod you pick. Its CurseForge and Modrinth projects, issue label, issues repository and version pattern come along when the other mod has none. Download history stays with the projects.",
+    "into": "Merge into",
+    "noPlatform": "no projects",
+    "result": "{{name}} keeps its name and settings. The entry {{slug}} is removed.",
+    "none": "No other mod can take this one. Both would hold a project on the same platform; unlink one first.",
+    "confirm": "Merge",
+    "done": "Merged {{from}} into {{into}}.",
+    "suggestTitle": "These look like one mod",
+    "suggestRow": "{{from}} ({{fromWhere}}) and {{into}} ({{intoWhere}})",
+    "suggestButton": "Merge",
+    "suggestLabel": "Merge {{from}} into {{into}}"
   }
 }
